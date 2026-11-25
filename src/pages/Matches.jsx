@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch';
 import { matchService } from '../services/matchService';
@@ -27,6 +27,15 @@ export const Matches = () => {
   const [linkMatch, setLinkMatch] = useState(null);
   const [selectedPlayer, setSelectedPlayer] = useState('');
   const [minutes, setMinutes] = useState(90);
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setShowForm(false);
+      setEditing(null);
+      setToDelete(null);
+      setLinkMatch(null);
+    }
+  }, [isLoggedIn]);
 
   const teamsMap = (teams || []).reduce((acc, t) => {
     acc[t.id] = t;

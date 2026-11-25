@@ -8,10 +8,12 @@ import { PlayerCard } from '../components/players/PlayerCard';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { useToast } from '../hooks/useToast';
+import { useAuth } from '../hooks/useAuth';
 
 export const TeamDetail = () => {
   const { id } = useParams();
   const toast = useToast();
+  const { isLoggedIn } = useAuth();
 
   const { data: team, loading, error } = useFetch(() => teamService.getById(id), [id]);
   const { data: players, refetch: refetchPlayers } = useFetch(
@@ -22,6 +24,7 @@ export const TeamDetail = () => {
   const [toDelete, setToDelete] = useState(null);
 
   const handleDeletePlayer = async () => {
+    if (!isLoggedIn) return;
     try {
       await playerService.remove(toDelete.id);
       toast.success('Igrač obrisan');
@@ -73,7 +76,12 @@ export const TeamDetail = () => {
       ) : (
         <div className="grid">
           {players.map((p) => (
-            <PlayerCard key={p.id} player={p} team={team} onDelete={setToDelete} />
+            <PlayerCard
+              key={p.id}
+              player={p}
+              team={team}
+              onDelete={isLoggedIn ? setToDelete : undefined}
+            />
           ))}
         </div>
       )}

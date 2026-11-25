@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch';
 import { playerService } from '../services/playerService';
@@ -22,6 +22,14 @@ export const Players = () => {
   const [toDelete, setToDelete] = useState(null);
   const [search, setSearch] = useState('');
   const [filterTeam, setFilterTeam] = useState('');
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setShowForm(false);
+      setEditing(null);
+      setToDelete(null);
+    }
+  }, [isLoggedIn]);
 
   const playersList = Array.isArray(players) ? players : [];
   const teamsList = Array.isArray(teams) ? teams : [];

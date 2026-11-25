@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch';
 import { teamService } from '../services/teamService';
 import { playerService } from '../services/playerService';
@@ -8,15 +9,26 @@ import { Loader } from '../components/ui/Loader';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { useToast } from '../hooks/useToast';
+import { useAuth } from '../hooks/useAuth';
 
 export const Teams = () => {
   const toast = useToast();
+  const { isLoggedIn } = useAuth();
   const { data: teams, loading, error, refetch } = useFetch(() => teamService.getAll());
   const { data: players } = useFetch(() => playerService.getAll());
 
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
+
+  
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setShowForm(false);
+      setEditing(null);
+      setToDelete(null);
+    }
+  }, [isLoggedIn]);
 
   const playersByTeam = (teams || []).reduce((acc, team) => {
     acc[team.id] = (players || []).filter((p) => String(p.teamId) === String(team.id)).length;
@@ -65,19 +77,25 @@ export const Teams = () => {
     <div className="container" style={{ padding: '2rem 1rem' }}>
       <div className="page-header">
         <h1>🏟️ Klubovi</h1>
-        <button
-          type="button"
-          className="btn btn--primary"
-          onClick={() => {
-            setEditing(null);
-            setShowForm(true);
-          }}
-        >
-          + Dodaj klub
-        </button>
+        {isLoggedIn ? (
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={() => {
+              setEditing(null);
+              setShowForm(true);
+            }}
+          >
+            + Dodaj klub
+          </button>
+        ) : (
+          <Link to="/login" className="btn btn--secondary">
+            Prijavi se za uređivanje
+          </Link>
+        )}
       </div>
 
-      {showForm && (
+      {showForm && isLoggedIn && (
         <div className="card">
           <h2>{editing ? 'Uredi klub' : 'Novi klub'}</h2>
           <TeamForm
@@ -100,11 +118,15 @@ export const Teams = () => {
               key={team.id}
               team={team}
               playerCount={playersByTeam[team.id]}
-              onDelete={setToDelete}
-              onEdit={(t) => {
-                setEditing(t);
-                setShowForm(true);
-              }}
+              onDelete={isLoggedIn ? setToDelete : undefined}
+              onEdit={
+                isLoggedIn
+                  ? (t) => {
+                      setEditing(t);
+                      setShowForm(true);
+                    }
+                  : undefined
+              }
             />
           ))}
         </div>

@@ -1,4 +1,4 @@
-import { createContext, useState, useCallback, useEffect } from 'react';
+import { createContext, useState, useCallback, useEffect, useMemo } from 'react';
 import { authService } from '../services/authService';
 
 export const AuthContext = createContext(null);
@@ -30,14 +30,18 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   }, []);
 
-  const value = {
-    user,
-    ready,
-    isLoggedIn: !!user,
-    login,
-    register,
-    logout
-  };
+  
+  const value = useMemo(
+    () => ({
+      user,
+      ready,
+      isLoggedIn: !!user,
+      login,
+      register,
+      logout
+    }),
+    [user, ready, login, register, logout]
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
