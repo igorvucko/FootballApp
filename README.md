@@ -3,9 +3,9 @@
 Završni rad – **Front-End developer / Front-End developerka** (Edunova)
 
 React + Vite aplikacija za upravljanje nogometnim klubovima, igračima i utakmicama.  
-Zadovoljava **sve kriterije ocjena 2, 3, 4 i 5** prema Pravilniku o vrednovanju.
 
-📄 **Puna dokumentacija za predaju:** [DOKUMENTACIJA.md](./DOKUMENTACIJA.md)
+
+
 
 ---
 
@@ -65,19 +65,11 @@ src/
 | **4** | select+textarea, destrukturiranje/spread, **n:n**, logika vs prezentacija, reuse komponenti |
 | **5** | mock API, onBlur/real-time validacija, ARIA + semantički HTML, SCSS varijable/mixini, Toast+Loader+Confirm |
 
-Detaljna tablica → [DOKUMENTACIJA.md](./DOKUMENTACIJA.md)
+
 
 ---
 
 ## Deploy
 
 1. `npm run build`
-2. Upload sadržaja `dist/` na **edunovaX.reginaosijek.hr**
-3. Git repozitorij s vidljivom commit poviješću
 
----
-
-## Autor
-
-Edunova – program Front-End developer / Front-End developerka  
-Osijek, 2026.
